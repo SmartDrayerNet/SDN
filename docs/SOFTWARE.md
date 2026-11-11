@@ -134,6 +134,14 @@ already moving towards the target*. The operator marks when a correction was mad
 - *Preview as User / Master* shows exactly what that role will see
 - Every change of PIN or permissions is written to an audit log
 
+**Industrial PRO diagnostics (V10)**
+
+A developer-only diagnostics centre: Raspberry Pi temperature, RAM, disk use and load, every ESP32 node with status,
+data age, Wi-Fi RSSI and firmware, all equipment with their bound sensors, and indicators for stale, missing or unbound
+sensors. A sanitised JSON report (no PINs, tokens or raw values) can be exported for support.
+
+![ESP32 node health on the panel](images/panel_esp32_health_photo.jpg)
+
 **Incident replay**
 
 ![Incident replay](images/incident_replay.jpg)

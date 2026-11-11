@@ -4,7 +4,9 @@
 
 A one-person farm-tech project from Latvia by Āris · Instagram [@kombainiera_dzive](https://www.instagram.com/kombainiera_dzive/)
 
-![Smart DryerNet control panel next to the development workstation](docs/images/panel_desk.jpg)
+![SDN Connect on the Raspberry Pi 5 panel — live grain plant map](docs/images/panel_cover.jpg)
+
+**Quick links:** [How it works](#how-it-works) · [Latest progress](#latest-progress--november-2026) · [Software](docs/SOFTWARE.md) · [Hardware](docs/HARDWARE.md) · [Build log](docs/BUILD_LOG.md) · [Roadmap](docs/ROADMAP.md) · [Support the project](#support-the-project)
 
 ---
 
@@ -34,6 +36,11 @@ Smart DryerNet puts the whole plant on one touch screen, live.
 
 ## How it works
 
+![Smart DryerNet system architecture](docs/images/system_architecture.jpg)
+
+<details><summary>Text version</summary>
+
+
 ```
  Sensors                ESP32 nodes               SDN Connect                 Screens
  ───────                ───────────               ───────────                 ───────
@@ -43,6 +50,38 @@ Smart DryerNet puts the whole plant on one touch screen, live.
  4–20 mA, JSN-SR04T│    Petkus cleaner node │     alarms, history,        │
  current clamps  ──┘    (Wi-Fi + MQTT, OTA)─┘     nightly backups       ──┘
 ```
+
+</details>
+
+Today every ESP32 node talks to the Pi over Wi-Fi + MQTT. For long links (100–200 m between steel silos and buildings) a LoRa extension is being planned and will be tested on site.
+
+## Latest progress — November 2026
+
+**SDN Connect V10 on the panel.** The Pi 5 with Touch Display 2 runs in an IP65 box with four ESP32 nodes online
+(dryer, elevators, towers, Petkus cleaner). V10 adds an *Industrial PRO* diagnostics centre (Pi temperature, RAM, disk,
+ESP32 Wi-Fi signal, firmware, stale or unbound sensors) and a cleaner everyday view for operators.
+
+| Process view on the panel | Today view |
+|---|---|
+| ![Process view](docs/images/panel_process_view.jpg) | ![Today view](docs/images/panel_today_photo.jpg) |
+
+| ESP32 node health | PIN access | Sensor calibration curve |
+|---|---|---|
+| ![ESP32 health](docs/images/panel_esp32_health_photo.jpg) | ![PIN keypad](docs/images/panel_pin_photo.jpg) | ![Calibration](docs/images/panel_calibration_photo.jpg) |
+
+**Elevator RPM board, version 2.** Five opto-isolated channels on one ESP32, tested with three LJ12A3 inductive sensors —
+the speed shows up live on the plant map.
+
+| First perfboard (3 channels) | ESP32 on the new board | 5-channel board with sensors | Live test on the panel |
+|---|---|---|---|
+| ![First RPM board](docs/images/proto_rpm_perfboard_first.jpg) | ![ESP32 assembly](docs/images/proto_esp32_assembly.jpg) | ![RPM board with sensors](docs/images/proto_rpm_board_sensors.jpg) | ![RPM test on panel](docs/images/proto_rpm_board_on_panel.jpg) |
+
+**SDN Sensor Hub V2.0 — routing in KiCad.** All input groups (power, elevators, motors, towers 4–20 mA, air/dryer, load cell,
+grain moisture, ultrasonic level, flame + RS485) are placed and labelled; track routing is in progress before the first order.
+
+![Sensor Hub V2.0 in KiCad](docs/images/pcb_hub_v2_kicad.jpg)
+
+Full timeline: [docs/BUILD_LOG.md](docs/BUILD_LOG.md)
 
 ## Software
 
@@ -121,23 +160,24 @@ More renders: [docs/HARDWARE.md](docs/HARDWARE.md)
 ## Status
 
 **Working now**
-- SDN Connect 8.8.7 running on Raspberry Pi 5 with Touch Display 2
-- 4 ESP32 nodes online (dryer, elevators, towers, Petkus cleaner)
+- SDN Connect V10 on Raspberry Pi 5 + 10.1" Touch Display 2 in an IP65 enclosure
+- 4 ESP32 nodes online (dryer, elevators, towers, Petkus cleaner) with their own SDN-ESP32 firmware
 - Plant designer and simulator (SDN Dev)
-- First real sensors on the dryer node (air temperature and humidity)
-- Elevator RPM board: 3 opto-isolated inductive sensors, live rpm on the panel
-- Remaining channels still run in test mode with simulated values until their sensors are installed
+- Real sensors on the dryer node (air temperature and humidity)
+- Elevator RPM board: opto-isolated inductive sensors, live rpm on the panel
+- Remaining channels still run in test mode until their sensors are installed — always labelled as test data
 
 **In progress**
-- Installing the elevator RPM sensors on the real elevators
-- Replacing test channels with real sensors
-- V2 PCBs: design check and first order
+- Mounting the elevator RPM sensors on the real elevators
+- Replacing test channels with real sensors, node by node
+- SDN Sensor Hub V2.0: routing in KiCad, then the first manufacturing order
+- Status lights (green / yellow / red) on the dryer node
 
 **Next**
-- Field pilot on a working grain dryer
-- 4G router with VPN remote access
-- RS485 / Modbus devices
-- Regular build-log updates
+- Field pilot on a working grain dryer for a full drying season
+- LoRa test for long, obstructed links between buildings
+- Industrial 4G router with remote access
+- RS485 / Modbus devices (read-only)
 
 See [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -151,6 +191,16 @@ KiCad · sensors: LJ12A3 inductive, AM2302 / SHT31, DS18B20, HX711, ADS1115, JSN
 This repository holds the public project documentation: overview, screenshots, photos and hardware renders.
 The source code and board files are not public at the moment.
 
+## Support the project
+
+Smart DryerNet is built by one person, in the evenings, with his own money — and I am still learning electronics as I go.
+The hardest part right now is hardware: PCBs, ESP32 boards, sensors, a spare Raspberry Pi and test equipment.
+
+If your company makes electronics, sensors, PCBs or tools and would like to support a real farm automation project,
+I would be glad to test your products on a working grain plant and share honest results, photos and videos here and on Instagram.
+
 ## Contact
 
-Āris · Latvia · Instagram [@kombainiera_dzive](https://www.instagram.com/kombainiera_dzive/)
+Āris · Latvia
+- E-mail: [smartdrayernet@gmail.com](mailto:smartdrayernet@gmail.com)
+- Instagram: [@kombainiera_dzive](https://www.instagram.com/kombainiera_dzive/)

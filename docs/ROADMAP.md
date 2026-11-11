@@ -3,20 +3,25 @@
 ## Done
 - [x] SDN Dev plant designer with part library and simulator
 - [x] SDN Connect on Raspberry Pi 5 + Touch Display 2 (live map, alarms, calibration, reports, roles, backups)
+- [x] Panel built into an IP65 enclosure
 - [x] Read-only office TV view
 - [x] ESP32 node firmware with MQTT and OTA updates; 4 nodes online
 - [x] First real sensors on the dryer node (air temperature and humidity)
-- [x] V2 PCB family designed (Hub + 7 node boards)
-- [x] Elevator RPM board (opto-isolated 12 V inductive sensors) — working on the bench, live rpm in SDN Connect
+- [x] V2 PCB family designed (Hub + node boards)
+- [x] Elevator RPM board (opto-isolated inductive sensors) — working, live rpm in SDN Connect
+- [x] SDN Connect V10: Industrial PRO diagnostics (Pi health, ESP32 signal and firmware, stale / unbound sensors)
+- [x] Safe one-command updates from the Mac with automatic backup and rollback
 
 ## In progress
 - [ ] Mounting the RPM sensors on the real elevators
 - [ ] Replacing test channels with real sensors, node by node
-- [ ] V2 PCB design check and first manufacturing order
+- [ ] SDN Sensor Hub V2.0 routing in KiCad and first manufacturing order
+- [ ] Green / yellow / red status lights on the dryer node
 
 ## Next
 - [ ] Field pilot on a working grain dryer for a full drying season
-- [ ] 4G router with VPN remote access
+- [ ] LoRa test for long links (100–200 m between steel silos and buildings)
+- [ ] Industrial 4G router with remote access
 - [ ] RS485 / Modbus devices (energy meters, drives — read-only)
 - [ ] Motor current monitoring with clamp-on sensors
 - [ ] Hot-air temperature with thermocouples

@@ -13,6 +13,11 @@ All boards are designed in KiCad as one family. Shared blocks:
 
 ## SDN Sensor Hub V2 — 210 × 160 mm
 
+Latest layout — SDN Sensor Hub V2.0 in KiCad (routing in progress, November 2026):
+
+![Hub V2.0 KiCad](images/pcb_hub_v2_kicad.jpg)
+
+
 ![Hub](images/pcb_hub_v2_noesp.jpg)
 
 3D preview in the manufacturer's viewer:
@@ -46,6 +51,15 @@ Order preview:
 ![Tower 20 JSN](images/pcb_tower20jsn.jpg)
 
 ## Elevator RPM perfboard — working
+
+Version 2: ESP32 on the board and five opto-isolated channels, tested with three LJ12A3 inductive sensors.
+
+| First board (3 channels) | Version 2 (5 channels) |
+|---|---|
+| ![First board](images/proto_rpm_perfboard_first.jpg) | ![Version 2](images/proto_rpm_board_sensors.jpg) |
+
+Version 1:
+
 
 ![RPM board working](images/noria_rpm_working.jpg)
 
