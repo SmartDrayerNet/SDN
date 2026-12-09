@@ -2,6 +2,33 @@
 
 A short timeline of how Smart DryerNet is being built. Newest first.
 
+## December 2026
+
+**The AISLER boards arrived**
+Six board types of the new USB-THT family were manufactured by [AISLER](https://aisler.net/?ref=github) as a sponsorship:
+Sensor Hub, Dryer, Tower, Petkus, Elevator (3 / 5) and Flow. Support from [TME](https://www.tme.eu/) and component samples from
+[Würth Elektronik](https://www.we-online.com/). Four boards are soldered by hand and online.
+
+![Four boards online](images/aisler_four_boards_running_2.jpg)
+
+**One firmware for all boards**
+SDN-NODE 2.0 replaces the separate ESP32 programs. Plug in the ESP32, choose the board type on a phone, enter the Wi-Fi —
+the board finds the Raspberry Pi by itself (by name, router or a network scan) and learns which project to report to.
+The status lamps on the Dryer Node now light steadily: green, green + yellow for a warning, red for an alarm.
+
+**SDN Connect V12**
+The boards section was rebuilt from scratch: each board brings its own inputs, one button links them to the plant map,
+offline boards can be removed, and a new *Health* view shows Wi-Fi signal history, uptime, restarts and data for every board.
+Dark mode was reworked and the panel now stays signed in until *Log out* is pressed.
+
+| Board health on the panel | Dryer Node at the dryer |
+|---|---|
+| ![Health](images/v12_health_on_panel.jpg) | ![Dryer Node](images/aisler_dryer_node_at_dryer.jpg) |
+
+**Manuals**
+A User Guide and an Installer Guide, in English and Latvian: [MANUALS.md](MANUALS.md).
+
+
 ## November 2026
 
 **SDN Connect V10 and a cleaner daily view**

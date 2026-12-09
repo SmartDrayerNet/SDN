@@ -1,5 +1,48 @@
 # Hardware
 
+## SDN USB-THT boards — manufactured by AISLER (December 2026)
+
+[![PCBs by AISLER](https://img.shields.io/badge/PCBs_by-AISLER-ff8000)](https://aisler.net/?ref=github)
+
+The first SDN boards that were actually manufactured. They were made by [AISLER](https://aisler.net/?ref=github)
+as a bare-board sponsorship, and every board carries the AISLER logo. Support from
+[TME](https://www.tme.eu/) and component samples from [Würth Elektronik](https://www.we-online.com/).
+
+Design goals: small (AISLER prices by board area), all through-hole so they can be soldered by hand at home,
+powered from the ESP32's USB or from 12–24 V with an optional 5 V module.
+
+| Board | Size | Inputs |
+|---|---|---|
+| Sensor Hub | 132 × 108 mm | 3× RPM, 2× JSN-SR04T, 4× 4–20 mA towers, moisture, 2× air (I²C), thermocouple, flame, 3× motor current, HX711, 1-Wire |
+| Dryer Node | 92 × 76 mm | Moisture, 2× level, 2× DS18B20, MCP9600 thermocouple, HX711, green / yellow / red lamps |
+| Tower Node | 100 × 80 mm | 3 towers: JSN-SR04T or 4–20 mA (jumper per tower) |
+| Petkus Node | 110 × 86 mm | Moisture, vibration, RPM, running, HX711, DS18B20 |
+| Elevator Node 3 / 5 | 104 × 80 / 108 × 88 mm | RPM + running for 3 or 5 elevators |
+| Flow Node | 110 × 86 mm | 2× HX711, 2× analogue, RPM |
+
+All boards run one firmware (SDN-NODE 2.0); the board type is chosen on a phone during set-up.
+Terminals and jumpers for every board are in the [Installer Guide](MANUALS.md).
+
+![Boards as delivered](images/aisler_boards_delivered.jpg)
+
+| Soldered and running | AISLER logo on the back |
+|---|---|
+| ![Running](images/aisler_four_boards_running.jpg) | ![AISLER logo](images/aisler_logo_dryer_back.jpg) |
+
+| Petkus and Dryer Node | Dryer Node at the dryer |
+|---|---|
+| ![Petkus and Dryer](images/aisler_petkus_dryer_soldered.jpg) | ![At the dryer](images/aisler_dryer_node_at_dryer.jpg) |
+
+## Elevator RPM Node V1.2
+
+A dedicated 6-channel speed board with opto-isolated inputs and an LM2596 24 V → 5 V supply — the successor of the perfboard.
+
+| Assembled | Perfboard and the bare board |
+|---|---|
+| ![RPM Node](images/rpm_node_v12.jpg) | ![Perfboard and PCB](images/rpm_perfboard_and_pcb.jpg) |
+
+## Earlier designs — V2 (larger boards, not manufactured)
+
 All boards are designed in KiCad as one family. Shared blocks:
 
 - **Power 12–24 V DC** — PTC fuse, reverse-polarity diode, TVS, LM2596 5 V buck, AMS1117 3.3 V, separate PTC-protected sensor supply, IN / 5V / 3V3 LEDs and test points

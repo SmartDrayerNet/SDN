@@ -134,6 +134,20 @@ already moving towards the target*. The operator marks when a correction was mad
 - *Preview as User / Master* shows exactly what that role will see
 - Every change of PIN or permissions is written to an audit log
 
+**Boards and board health (V12)**
+
+The boards section was rebuilt around the SDN boards. A new board on the network appears as *New board found*;
+one tap adds it with all its inputs, and *Arrange automatically* links the inputs to the sensors on the plant map by unit
+and name. The *Health* view shows every board's last signal, Wi-Fi strength with a 6-hour signal chart, uptime and restarts,
+sensors with data, firmware and IP address — and lists problems at the top.
+
+| Boards | Health |
+|---|---|
+| ![Boards](images/v12_boards.jpg) | ![Health](images/v12_board_health.jpg) |
+
+Also in V12: a reworked dark mode (Light / Dark / Auto with night hours), staying signed in until *Log out*,
+and steady status lamps. Full description of every screen: [User Guide](MANUALS.md).
+
 **Industrial PRO diagnostics (V10)**
 
 A developer-only diagnostics centre: Raspberry Pi temperature, RAM, disk use and load, every ESP32 node with status,

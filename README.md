@@ -4,9 +4,14 @@
 
 A one-person farm-tech project from Latvia by Āris · Instagram [@kombainiera_dzive](https://www.instagram.com/kombainiera_dzive/)
 
+[![PCBs by AISLER](https://img.shields.io/badge/PCBs_by-AISLER-ff8000)](https://aisler.net/?ref=github)
+[![Supported by TME](https://img.shields.io/badge/Supported_by-TME.eu-0068b3)](https://www.tme.eu/)
+[![Samples from Würth Elektronik](https://img.shields.io/badge/Samples-W%C3%BCrth_Elektronik-cc0000)](https://www.we-online.com/)
+[![Manuals](https://img.shields.io/badge/Manuals-EN_%7C_LV-1f6b4a)](docs/MANUALS.md)
+
 ![SDN Connect on the Raspberry Pi 5 panel — live grain plant map](docs/images/panel_cover.jpg)
 
-**Quick links:** [How it works](#how-it-works) · [Latest progress](#latest-progress--november-2026) · [Software](docs/SOFTWARE.md) · [Hardware](docs/HARDWARE.md) · [Build log](docs/BUILD_LOG.md) · [Roadmap](docs/ROADMAP.md) · [Support the project](#support-the-project)
+**Quick links:** [How it works](#how-it-works) · [Latest progress](#latest-progress--december-2026) · [Manuals](docs/MANUALS.md) · [Software](docs/SOFTWARE.md) · [Hardware](docs/HARDWARE.md) · [Build log](docs/BUILD_LOG.md) · [Roadmap](docs/ROADMAP.md) · [Supporters](#supporters)
 
 ---
 
@@ -55,7 +60,52 @@ Smart DryerNet puts the whole plant on one touch screen, live.
 
 Today every ESP32 node talks to the Pi over Wi-Fi + MQTT. For long links (100–200 m between steel silos and buildings) a LoRa extension is being planned and will be tested on site.
 
-## Latest progress — November 2026
+## Latest progress — December 2026
+
+**The first real SDN boards are here — made by [AISLER](https://aisler.net/?ref=github).**
+Six board types of the new *USB-THT* family arrived from AISLER: Sensor Hub, Dryer Node, Tower Node, Petkus Node,
+Elevator Node (3 and 5) and Flow Node. They are small, all through-hole and hand-solderable, and powered from the ESP32's
+USB or from 12–24 V. Four boards are already soldered and running: Sensor Hub, Dryer, Tower and Petkus.
+Support from [TME](https://www.tme.eu/) and component samples from [Würth Elektronik](https://www.we-online.com/).
+
+![Four SDN boards running: Sensor Hub, Tower, Petkus and Dryer Node](docs/images/aisler_four_boards_running_2.jpg)
+
+| Boards as delivered by AISLER | Petkus and Dryer Node soldered | AISLER logo on every sponsored board |
+|---|---|---|
+| ![Bare boards](docs/images/aisler_boards_delivered.jpg) | ![Soldered](docs/images/aisler_petkus_dryer_soldered.jpg) | ![AISLER logo](docs/images/aisler_logo_sensor_hub.jpg) |
+
+| Dryer Node at the real dryer | Back side — "PCB powered by AISLER" | Board health on the panel |
+|---|---|---|
+| ![Dryer Node at the dryer](docs/images/aisler_dryer_node_at_dryer.jpg) | ![Dryer Node back](docs/images/aisler_logo_dryer_back.jpg) | ![Health on panel](docs/images/v12_health_on_panel.jpg) |
+
+**One firmware for every board — plug in, set up, go.**
+All boards now run the same ESP32 firmware, *SDN-NODE 2.0*. You plug in the ESP32, choose the board type on your
+phone, enter the Wi-Fi, and the board finds the Raspberry Pi by itself and appears in SDN Connect with all its inputs.
+
+| Board setup on a phone | New boards found in SDN Connect | Board health with Wi-Fi signal history |
+|---|---|---|
+| ![Board setup](docs/images/v12_board_setup_phone.jpg) | ![Boards](docs/images/v12_boards.jpg) | ![Board health](docs/images/v12_board_health.jpg) |
+
+**SDN Connect V12.** A rebuilt *Boards* section: each board brings its sensors with it, one button arranges them
+on the plant map, and a new *Health* view shows signal, uptime, restarts and data for every board. Plus a proper
+dark mode, staying signed in until you log out, and steady (non-flashing) status lamps.
+
+| Plant map | Dark mode |
+|---|---|
+| ![Plant map](docs/images/v12_plant_map.jpg) | ![Dark mode](docs/images/v12_plant_map_dark.jpg) |
+
+**Manuals.** A *User Guide* for operators and an *Installer Guide* with every board's terminals, jumpers,
+sensor catalogue and commissioning checklist — in English and Latvian. → **[docs/MANUALS.md](docs/MANUALS.md)**
+
+**On site.** The SDN Connect panel is mounted under the control cabinet of a working MEPU grain dryer.
+Development and testing happen right there — panel, laptop and iPad hotspot.
+
+| Panel on the MEPU dryer | Working at the dryer |
+|---|---|
+| ![Panel at the dryer](docs/images/panel_mepu_installed.jpg) | ![Field work](docs/images/field_work_setup.jpg) |
+
+
+## Earlier — November 2026
 
 **SDN Connect V10 on the panel.** The Pi 5 with Touch Display 2 runs in an IP65 box with four ESP32 nodes online
 (dryer, elevators, towers, Petkus cleaner). V10 adds an *Industrial PRO* diagnostics centre (Pi temperature, RAM, disk,
@@ -134,48 +184,51 @@ Three LJ12A3 12 V inductive sensors → PC817 optocouplers → ESP32 (GPIO 25/26
 A metal target passing the sensor shows up as live elevator speed (rpm) on the plant map.
 ▶ [Short video](docs/images/noria_rpm_demo.mp4)
 
-### Custom PCBs — V2 (designed, not yet manufactured)
+### SDN boards — USB-THT family (manufactured by AISLER, December 2026)
 
-A family of boards sharing the same building blocks: 12–24 V power with protection, ESP32 DevKit in sockets
-with every pin broken out, RS485 / Modbus, and a status LED for every section.
-
-![SDN Sensor Hub V2 — 3D preview](docs/images/pcb_hub_v2_3d.jpg)
-
-| Manufacturer order preview | Board drawing |
-|---|---|
-| ![Green board preview](docs/images/pcb_hub_v2_green.jpg) | ![Hub drawing](docs/images/pcb_hub_v2_noesp.jpg) |
+Small, hand-solderable boards that share the same building blocks: ESP32 DevKit in a socket, power from USB or 12–24 V
+(with an optional 5 V module), opto-isolated speed and run inputs for NPN or PNP sensors, 0–10 V / 4–20 mA analogue
+inputs with an ADS1115, and spare pins. All of them run the same *SDN-NODE* firmware.
 
 | Board | Size | Purpose |
 |---|---|---|
-| SDN Sensor Hub V2 | 210 × 160 mm | 3× elevator RPM, 3× motor current, 4× 4–20 mA, I²C air / dryer sensors, 1-Wire, load cell, moisture, 2× ultrasonic, flame |
-| Elevator Node 3 / 5 | 176 × 120 mm | Speed (PNP/NPN, opto-isolated) + run status for 3 or 5 elevators |
-| Tower Node | 176 × 120 mm | 3 towers: JSN-SR04T, 0–10 V or 4–20 mA level |
-| Petkus Node | 176 × 168 mm | Grain moisture, vibration, flow load cell, RPM, run status, DS18B20 |
-| Flow Node | 176 × 168 mm | 2× load cell, RPM, 2× analog inputs |
-| Tower Node 20 | 230 × 184 mm | 20 towers, 4–20 mA / 0–10 V, 5× ADS1115 |
-| Tower Node 20 JSN | 230 × 184 mm | 20 ultrasonic towers via buffers and multiplexers |
+| Sensor Hub | 132 × 108 mm | Universal: 3× elevator RPM, 2× ultrasonic level, 4× 4–20 mA towers, moisture, 2× air sensor, thermocouple, flame, 3× motor current, load cell, 1-Wire |
+| Dryer Node | 92 × 76 mm | Grain moisture, 2× level, 2× grain temperature, hot-air thermocouple, load cell, green / yellow / red status lamps |
+| Tower Node | 100 × 80 mm | 3 towers: JSN-SR04T ultrasonic or 4–20 mA radar |
+| Petkus Node | 110 × 86 mm | Cleaner: moisture, vibration, elevator RPM, running signal, load cell, grain temperature |
+| Elevator Node 3 / 5 | 104 × 80 / 108 × 88 mm | Speed and running signal for 3 or 5 elevators |
+| Flow Node | 110 × 86 mm | 2× load cell (impact plate / scales), 2× analogue, RPM |
+
+Terminals, jumpers and wiring for every board: [Installer Guide](docs/MANUALS.md).
+
+| Four boards online | Sensor Hub before soldering |
+|---|---|
+| ![Boards online](docs/images/aisler_four_boards_running.jpg) | ![Sensor Hub](docs/images/aisler_sensor_hub_bare.jpg) |
+
+### Earlier designs — V2 (larger boards, not manufactured)
+
+![SDN Sensor Hub V2 — 3D preview](docs/images/pcb_hub_v2_3d.jpg)
 
 More renders: [docs/HARDWARE.md](docs/HARDWARE.md)
 
 ## Status
 
 **Working now**
-- SDN Connect V10 on Raspberry Pi 5 + 10.1" Touch Display 2 in an IP65 enclosure
-- 4 ESP32 nodes online (dryer, elevators, towers, Petkus cleaner) with their own SDN-ESP32 firmware
+- SDN Connect V12 on Raspberry Pi 5 + 10.1" Touch Display 2 in an IP65 enclosure
+- Six AISLER board types manufactured; Sensor Hub, Dryer, Tower and Petkus nodes soldered and online
+- One firmware (SDN-NODE 2.0) for all boards, set up from a phone, finds the Pi automatically
 - Plant designer and simulator (SDN Dev)
-- Real sensors on the dryer node (air temperature and humidity)
-- Elevator RPM board: opto-isolated inductive sensors, live rpm on the panel
-- Remaining channels still run in test mode until their sensors are installed — always labelled as test data
+- Elevator RPM sensing with opto-isolated inductive sensors, live rpm on the panel
+- User Guide and Installer Guide in English and Latvian
 
 **In progress**
-- Mounting the elevator RPM sensors on the real elevators
-- Replacing test channels with real sensors, node by node
-- SDN Sensor Hub V2.0: routing in KiCad, then the first manufacturing order
-- Status lights (green / yellow / red) on the dryer node
+- Soldering the Elevator and Flow nodes
+- ADS1115 modules for the analogue inputs (moisture, vibration, 4–20 mA)
+- Mounting the sensors on the real dryer, elevators and towers
 
 **Next**
+- Industrial 4–20 mA level sensors on the towers
 - Field pilot on a working grain dryer for a full drying season
-- LoRa test for long, obstructed links between buildings
 - Industrial 4G router with remote access
 - RS485 / Modbus devices (read-only)
 
@@ -184,20 +237,28 @@ See [docs/ROADMAP.md](docs/ROADMAP.md).
 ## Tech stack
 
 ESP32 (Arduino, MQTT, OTA) · Raspberry Pi 5 · Python · Mosquitto MQTT · HTML / CSS / JavaScript touch UI ·
-KiCad · sensors: LJ12A3 inductive, AM2302 / SHT31, DS18B20, HX711, ADS1115, JSN-SR04T, SCT-013
+KiCad · boards made by AISLER · sensors: LJ12A3 inductive, SHT31 / AHT20, DS18B20, MCP9600 thermocouple, HX711, ADS1115, JSN-SR04T, SCT-013, 4–20 mA radar
 
 ## About this repository
 
-This repository holds the public project documentation: overview, screenshots, photos and hardware renders.
+This repository holds the public project documentation: overview, manuals, screenshots, photos and hardware renders.
 The source code and board files are not public at the moment.
 
-## Support the project
+## Supporters
 
-Smart DryerNet is built by one person, in the evenings, with his own money — and I am still learning electronics as I go.
-The hardest part right now is hardware: PCBs, ESP32 boards, sensors, a spare Raspberry Pi and test equipment.
+Smart DryerNet is built by one person, with his own money. These companies help make it real — thank you!
 
+| | |
+|---|---|
+| [![AISLER](https://img.shields.io/badge/AISLER-PCB_manufacturing-ff8000?style=for-the-badge)](https://aisler.net/?ref=github) | **[AISLER](https://aisler.net/?ref=github)** manufactured all SDN boards of the USB-THT family as a bare-board sponsorship. Every sponsored board carries the AISLER logo. |
+| [![TME](https://img.shields.io/badge/TME-Supporter-0068b3?style=for-the-badge)](https://www.tme.eu/) | **[TME — Transfer Multisort Elektronik](https://www.tme.eu/)** supports Smart DryerNet — thank you for believing in the project. Follow them: @tme.eu · @poweredby.tme.eu |
+| [![Würth Elektronik](https://img.shields.io/badge/W%C3%BCrth_Elektronik-Component_samples-cc0000?style=for-the-badge)](https://www.we-online.com/) | **[Würth Elektronik](https://www.we-online.com/)** provided free samples: connectors, capacitors and LEDs. |
+
+### Support the project
+
+The hardest part is still hardware: sensors, ESP32 boards, a spare Raspberry Pi and test equipment.
 If your company makes electronics, sensors, PCBs or tools and would like to support a real farm automation project,
-I would be glad to test your products on a working grain plant and share honest results, photos and videos here and on Instagram.
+I will test your products on a working grain plant and share honest results, photos and videos here and on Instagram.
 
 ## Contact
 
