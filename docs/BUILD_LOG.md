@@ -4,6 +4,12 @@ A short timeline of how Smart DryerNet is being built. Newest first.
 
 ## Late December 2026
 
+**Phone app and a new logo**
+SDN Connect V13.1 adds a phone app for owners, operators and service: the live plant diagram, charts, alarms with
+acknowledgement, alarm limits and route indications — all by role. Smart DryerNet also got its new logo.
+
+![Phone app](images/app_overview.jpg)
+
 **SDN Connect V13**
 A cleaned-up panel: one menu without duplicates, simple wording for operators, vector icons that render on the Pi,
 and a new *Limits* page — warning and alarm levels for towers, elevators, moisture, temperatures, overloads and flow,

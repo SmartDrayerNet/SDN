@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/sdn_logo.png" alt="SDN — Smart DryerNet · Intelligent Grain Drying & Automation" width="720"></p>
+
 # Smart DryerNet
 
 **Open, low-cost monitoring for grain dryers, elevators and storage towers — built on ESP32 and Raspberry Pi 5.**
@@ -10,11 +12,12 @@ A one-person farm-tech project from Latvia by Āris · 🌐 **[smartdryernet.sdn
 [![LoRa by Heltec](https://img.shields.io/badge/LoRa-Heltec_Automation-00a0e9)](https://heltec.org/)
 [![LoRa by RAKwireless](https://img.shields.io/badge/LoRa-RAKwireless-1a1a1a)](https://www.rakwireless.com/)
 [![Manuals](https://img.shields.io/badge/Manuals-EN_%7C_LV-1f6b4a)](docs/MANUALS.md)
+[![Phone app](https://img.shields.io/badge/Phone_app-iPhone_%7C_Android-8ce629)](#phone-app--your-dryer-in-your-pocket)
 [![Website](https://img.shields.io/badge/Website-smartdryernet.sdn--lv.workers.dev-8ce629)](https://smartdryernet.sdn-lv.workers.dev/)
 
 ![SDN Connect on the Raspberry Pi 5 panel — live grain plant map](docs/images/panel_cover.jpg)
 
-**Quick links:** [Website](https://smartdryernet.sdn-lv.workers.dev/) · [How it works](#how-it-works) · [Latest progress](#latest-progress--sdn-connect-v13) · [Manuals](docs/MANUALS.md) · [Software](docs/SOFTWARE.md) · [Hardware](docs/HARDWARE.md) · [Build log](docs/BUILD_LOG.md) · [Roadmap](docs/ROADMAP.md) · [Supporters](#supporters)
+**Quick links:** [Website](https://smartdryernet.sdn-lv.workers.dev/) · [Phone app](#phone-app--your-dryer-in-your-pocket) · [How it works](#how-it-works) · [Latest progress](#latest-progress--sdn-connect-v13) · [Manuals](docs/MANUALS.md) · [Software](docs/SOFTWARE.md) · [Hardware](docs/HARDWARE.md) · [Build log](docs/BUILD_LOG.md) · [Roadmap](docs/ROADMAP.md) · [Supporters](#supporters)
 
 ---
 
@@ -35,6 +38,7 @@ Smart DryerNet puts the whole plant on one touch screen, live.
 | **Alarms** | Overheating, stopped elevator, full bin, lost sensor — on the panel, office TV and phone |
 | **Alarm limits** | Warning and alarm levels for every tower, elevator, moisture, temperature, overload and flow — set on the panel |
 | **Phone notifications** | Telegram / ntfy messages with quiet hours; most important first |
+| **Phone app** | The live plant diagram, values, charts, alarms with acknowledgement, alarm limits and route indications on iPhone and Android — from anywhere |
 | **Many sites** | Each farm sees only its own dryer; the integrator sees all of them on one overview |
 | **Flow check** | Every grain connection is confirmed by sensors, or marked as stopped / operator-only / unknown |
 | **Drying advisor** | Compares outlet moisture with the target and suggests the discharge-speed correction to the operator |
@@ -65,6 +69,36 @@ Smart DryerNet puts the whole plant on one touch screen, live.
 </details>
 
 Today every ESP32 node talks to the Pi over Wi-Fi + MQTT. For long links (100–200 m between steel silos and buildings) a LoRa extension is planned and will be tested on site with LoRa modules from [Heltec Automation](https://heltec.org/) and [RAKwireless](https://www.rakwireless.com/).
+
+## Phone app — your dryer in your pocket
+
+**New in SDN Connect V13.1.** Every farm owner, operator and service engineer can open their own dryer on the phone —
+at the dryer or from anywhere — with an SDN icon on the home screen. No App Store needed: it is a web app served by
+the Raspberry Pi itself, so it always matches the panel and updates together with SDN Connect.
+
+![SDN phone app — home, live plant diagram, alarms, alarm limits and control](docs/images/app_overview.jpg)
+
+| Tab | What you get |
+|---|---|
+| **Home** | All good / warnings at a glance, dryer moisture in → out, temperatures, today's values, **water removed**, silo levels and drying advice |
+| **Plant** | The same live plant diagram as on the panel — drag with one finger, pinch to zoom, turn the phone for the full view |
+| **Charts** | Moisture, temperatures, grain flow and silo levels over 30 min, 1 h or 3 h, plus the last 14 days (grain t, water t) |
+| **Alarms** | Active alarms with **Acknowledge**, alarm limits that can be changed on the phone, and the event history |
+| **Control** | Diverter direction (which silo fills), dryer mode, unloading and silo outlet — indications only, machines are never switched |
+
+**Same roles, same rules.** The app uses exactly the SDN Connect roles (User, Master, Developer) and every request is
+checked on the Pi. Without a PIN a remote viewer can change nothing; a Master PIN allows acknowledging alarms and
+indicating routes. Each client reaches only their own dryer over a private, encrypted network (Tailscale), while the
+integrator sees all dryers in one overview.
+
+| Full plant view with the phone turned | Home, charts and PIN login |
+|---|---|
+| ![Plant diagram in landscape](docs/images/app_schema_landscape.jpg) | ![Home, charts and PIN](docs/images/app_home_charts_pin.jpg) |
+
+*Install: open `http://<pi-address>:8765/m` → iPhone: Safari → Share → Add to Home Screen · Android: Chrome ⋮ → Add to Home screen.
+Screens use the built-in demo mode with simulated data.*
+
+**New logo.** Smart DryerNet has a new logo, used from now on on the panel, the phone app, the website and here.
 
 ## Latest progress — SDN Connect V13
 
@@ -255,7 +289,8 @@ More renders: [docs/HARDWARE.md](docs/HARDWARE.md)
 ## Status
 
 **Working now**
-- SDN Connect V13 on Raspberry Pi 5 + 10.1" Touch Display 2 in an IP65 enclosure
+- SDN Connect V13.1 on Raspberry Pi 5 + 10.1" Touch Display 2 in an IP65 enclosure
+- Phone app for iPhone and Android: live plant diagram, charts, alarms with acknowledgement, limits and route indications — by role
 - Alarm limits for towers, elevators, moisture, temperatures, overloads and flow, with phone notifications
 - Secure remote access; each client sees only their own dryer, the integrator sees all
 - Project website: [smartdryernet.sdn-lv.workers.dev](https://smartdryernet.sdn-lv.workers.dev/)

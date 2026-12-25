@@ -134,6 +134,16 @@ already moving towards the target*. The operator marks when a correction was mad
 - *Preview as User / Master* shows exactly what that role will see
 - Every change of PIN or permissions is written to an audit log
 
+**Phone app (V13.1)**
+
+The Pi also serves a phone app at `/m`: add it to the home screen on iPhone or Android and it opens full screen with
+the SDN icon. Five tabs — Home, Plant, Charts, Alarms, Control. *Plant* is the same live diagram as on the panel
+(drag and pinch to zoom); *Charts* show calibrated values for 30 min – 3 h and the last 14 days; *Alarms* has
+Acknowledge, the alarm limits and the history; *Control* sets diverter direction, dryer mode, unloading and silo
+outlet as indications only. Every tab follows the role permissions, checked on the server.
+
+![Phone app](images/app_overview.jpg)
+
 **SDN Connect V13**
 
 A simpler everyday panel: one menu (Home, Today, Alarms, Grain, Calibration, Boards, System, Service) without duplicate
