@@ -16,6 +16,10 @@
 - [x] SDN Connect V12: rebuilt Boards section and board Health view
 - [x] Green / yellow / red status lights on the dryer node
 - [x] User Guide and Installer Guide (English and Latvian)
+- [x] SDN Connect V13: cleaned-up menu, alarm limits for every tower, elevator, moisture, temperature, overload and flow
+- [x] Phone notifications (Telegram / ntfy) and secure remote access
+- [x] Multi-site overview: each client sees their own dryer, the integrator sees all
+- [x] Project website
 
 ## In progress
 - [ ] Mounting the RPM sensors on the real elevators
@@ -26,7 +30,9 @@
 ## Next
 - [ ] Industrial 4–20 mA level sensors on the towers
 - [ ] Field pilot on a working grain dryer for a full drying season
-- [ ] LoRa test for long links (100–200 m between steel silos and buildings)
+- [ ] LoRa test for long links (100–200 m between steel silos and buildings) with Heltec and RAKwireless modules
+- [ ] Plant schematic, alarm limits and alarm acknowledgement on the phone view
+- [ ] Own .lv domain for the website
 - [ ] Industrial 4G router with remote access
 - [ ] RS485 / Modbus devices (energy meters, drives — read-only)
 - [ ] Motor current monitoring with clamp-on sensors

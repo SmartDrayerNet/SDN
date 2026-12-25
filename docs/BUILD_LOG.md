@@ -2,6 +2,20 @@
 
 A short timeline of how Smart DryerNet is being built. Newest first.
 
+## Late December 2026
+
+**SDN Connect V13**
+A cleaned-up panel: one menu without duplicates, simple wording for operators, vector icons that render on the Pi,
+and a new *Limits* page — warning and alarm levels for towers, elevators, moisture, temperatures, overloads and flow,
+plus combined checks such as *PETKUS running but the elevator after it stopped*.
+
+![Alarm limits](images/v13_robezas.jpg)
+
+**Many sites and a website**
+Secure remote access per client, a *My clients* overview of all dryers, and the first project website:
+[smartdryernet.sdn-lv.workers.dev](https://smartdryernet.sdn-lv.workers.dev/).
+LoRa modules from [Heltec Automation](https://heltec.org/) and [RAKwireless](https://www.rakwireless.com/) are ready for the long-range tests.
+
 ## December 2026
 
 **The AISLER boards arrived**

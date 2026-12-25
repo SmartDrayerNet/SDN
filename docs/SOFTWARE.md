@@ -134,6 +134,25 @@ already moving towards the target*. The operator marks when a correction was mad
 - *Preview as User / Master* shows exactly what that role will see
 - Every change of PIN or permissions is written to an audit log
 
+**SDN Connect V13**
+
+A simpler everyday panel: one menu (Home, Today, Alarms, Grain, Calibration, Boards, System, Service) without duplicate
+entries, no version names or technical notes for operators, clean vector icons, and the schematic as large as possible.
+
+*Alarm limits* — one page sets a warning and an alarm level for every tower level, elevator speed, grain moisture,
+temperature, motor overload and grain flow, with a delay, a quiet button and who is notified (everyone / critical only / nobody).
+Combined checks watch machine chains, such as *PETKUS running but the next elevator stopped*. Limits work on calibrated values
+and become normal alarm rules, so they also appear in history and on the phone.
+
+| Plant schematic | Alarm limits |
+|---|---|
+| ![Schematic](images/v13_shema.jpg) | ![Limits](images/v13_robezas.jpg) |
+
+*Many sites* — each client's panel is reachable only by that client over a secure private network; the integrator's
+*My clients* overview shows status, towers and alarms of every connected dryer.
+
+![My clients](images/v13_klienti.jpg)
+
 **Boards and board health (V12)**
 
 The boards section was rebuilt around the SDN boards. A new board on the network appears as *New board found*;

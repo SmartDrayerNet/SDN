@@ -2,16 +2,19 @@
 
 **Open, low-cost monitoring for grain dryers, elevators and storage towers — built on ESP32 and Raspberry Pi 5.**
 
-A one-person farm-tech project from Latvia by Āris · Instagram [@kombainiera_dzive](https://www.instagram.com/kombainiera_dzive/)
+A one-person farm-tech project from Latvia by Āris · 🌐 **[smartdryernet.sdn-lv.workers.dev](https://smartdryernet.sdn-lv.workers.dev/)** · Instagram [@kombainiera_dzive](https://www.instagram.com/kombainiera_dzive/)
 
 [![PCBs by AISLER](https://img.shields.io/badge/PCBs_by-AISLER-ff8000)](https://aisler.net/?ref=github)
 [![Supported by TME](https://img.shields.io/badge/Supported_by-TME.eu-0068b3)](https://www.tme.eu/)
 [![Samples from Würth Elektronik](https://img.shields.io/badge/Samples-W%C3%BCrth_Elektronik-cc0000)](https://www.we-online.com/)
+[![LoRa by Heltec](https://img.shields.io/badge/LoRa-Heltec_Automation-00a0e9)](https://heltec.org/)
+[![LoRa by RAKwireless](https://img.shields.io/badge/LoRa-RAKwireless-1a1a1a)](https://www.rakwireless.com/)
 [![Manuals](https://img.shields.io/badge/Manuals-EN_%7C_LV-1f6b4a)](docs/MANUALS.md)
+[![Website](https://img.shields.io/badge/Website-smartdryernet.sdn--lv.workers.dev-8ce629)](https://smartdryernet.sdn-lv.workers.dev/)
 
 ![SDN Connect on the Raspberry Pi 5 panel — live grain plant map](docs/images/panel_cover.jpg)
 
-**Quick links:** [How it works](#how-it-works) · [Latest progress](#latest-progress--december-2026) · [Manuals](docs/MANUALS.md) · [Software](docs/SOFTWARE.md) · [Hardware](docs/HARDWARE.md) · [Build log](docs/BUILD_LOG.md) · [Roadmap](docs/ROADMAP.md) · [Supporters](#supporters)
+**Quick links:** [Website](https://smartdryernet.sdn-lv.workers.dev/) · [How it works](#how-it-works) · [Latest progress](#latest-progress--sdn-connect-v13) · [Manuals](docs/MANUALS.md) · [Software](docs/SOFTWARE.md) · [Hardware](docs/HARDWARE.md) · [Build log](docs/BUILD_LOG.md) · [Roadmap](docs/ROADMAP.md) · [Supporters](#supporters)
 
 ---
 
@@ -30,6 +33,9 @@ Smart DryerNet puts the whole plant on one touch screen, live.
 |---|---|
 | **Live plant map** | Grain routes, tower levels, dryer mode, temperatures, elevator speed and flow in t/h |
 | **Alarms** | Overheating, stopped elevator, full bin, lost sensor — on the panel, office TV and phone |
+| **Alarm limits** | Warning and alarm levels for every tower, elevator, moisture, temperature, overload and flow — set on the panel |
+| **Phone notifications** | Telegram / ntfy messages with quiet hours; most important first |
+| **Many sites** | Each farm sees only its own dryer; the integrator sees all of them on one overview |
 | **Flow check** | Every grain connection is confirmed by sensors, or marked as stopped / operator-only / unknown |
 | **Drying advisor** | Compares outlet moisture with the target and suggests the discharge-speed correction to the operator |
 | **Incident replay** | Root cause and full chain of every incident (ESP32 → sensor → machine), replayed on the map |
@@ -58,9 +64,44 @@ Smart DryerNet puts the whole plant on one touch screen, live.
 
 </details>
 
-Today every ESP32 node talks to the Pi over Wi-Fi + MQTT. For long links (100–200 m between steel silos and buildings) a LoRa extension is being planned and will be tested on site.
+Today every ESP32 node talks to the Pi over Wi-Fi + MQTT. For long links (100–200 m between steel silos and buildings) a LoRa extension is planned and will be tested on site with LoRa modules from [Heltec Automation](https://heltec.org/) and [RAKwireless](https://www.rakwireless.com/).
 
-## Latest progress — December 2026
+## Latest progress — SDN Connect V13
+
+**SDN Connect V13 "Final"** — a cleaned-up, simpler panel for daily work. One clear menu without duplicates,
+no version names or technical text for operators (technical details only for the developer role),
+clean vector icons that render on the Pi, and the plant schematic as large as possible.
+
+![SDN Connect V13 — live plant schematic](docs/images/v13_shema.jpg)
+
+**New: alarm limits for everything.** One page — *Alarms → Limits* — sets a warning and an alarm level for every tower,
+elevator, grain moisture, temperature, motor overload and grain flow, with a delay and who gets notified. Combined checks
+watch whole chains too, for example *PETKUS is running but the elevator after it has stopped*. Limits use calibrated values.
+
+| Alarm limits | Today at a glance |
+|---|---|
+| ![Alarm limits](docs/images/v13_robezas.jpg) | ![Today](docs/images/v13_sodiena.jpg) |
+
+| Dryer overview | Drying advisor | Calibration |
+|---|---|---|
+| ![Dryer](docs/images/v13_kalte.jpg) | ![Advisor](docs/images/v13_padomdevejs.jpg) | ![Calibration](docs/images/v13_kalibracija.jpg) |
+
+**Many dryers, one overview.** Every client farm gets access only to its own dryer. For the integrator, a small
+*My clients* tool shows all connected dryers on one screen — status, towers and alarms — over a secure private network.
+
+![All client dryers on one screen](docs/images/v13_klienti.jpg)
+
+**Status lamps on the panel.** The green / yellow / red lamps in the dryer node enclosure can now be tested and
+checked from *Boards → Health*.
+
+**Website.** Smart DryerNet now has its own website with real screens, a situation simulator and a free dryer assessment request:
+**[smartdryernet.sdn-lv.workers.dev](https://smartdryernet.sdn-lv.workers.dev/)**
+
+[![Smart DryerNet website](docs/images/website_home.jpg)](https://smartdryernet.sdn-lv.workers.dev/)
+
+*Screens above use the built-in demo mode with simulated data.*
+
+## December 2026 — the first SDN boards
 
 **The first real SDN boards are here — made by [AISLER](https://aisler.net/?ref=github).**
 Six board types of the new *USB-THT* family arrived from AISLER: Sensor Hub, Dryer Node, Tower Node, Petkus Node,
@@ -214,7 +255,10 @@ More renders: [docs/HARDWARE.md](docs/HARDWARE.md)
 ## Status
 
 **Working now**
-- SDN Connect V12 on Raspberry Pi 5 + 10.1" Touch Display 2 in an IP65 enclosure
+- SDN Connect V13 on Raspberry Pi 5 + 10.1" Touch Display 2 in an IP65 enclosure
+- Alarm limits for towers, elevators, moisture, temperatures, overloads and flow, with phone notifications
+- Secure remote access; each client sees only their own dryer, the integrator sees all
+- Project website: [smartdryernet.sdn-lv.workers.dev](https://smartdryernet.sdn-lv.workers.dev/)
 - Six AISLER board types manufactured; Sensor Hub, Dryer, Tower and Petkus nodes soldered and online
 - One firmware (SDN-NODE 2.0) for all boards, set up from a phone, finds the Pi automatically
 - Plant designer and simulator (SDN Dev)
@@ -236,7 +280,7 @@ See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Tech stack
 
-ESP32 (Arduino, MQTT, OTA) · Raspberry Pi 5 · Python · Mosquitto MQTT · HTML / CSS / JavaScript touch UI ·
+ESP32 (Arduino, MQTT, OTA) · LoRa (Heltec, RAKwireless — testing) · Raspberry Pi 5 · Python · Mosquitto MQTT · HTML / CSS / JavaScript touch UI ·
 KiCad · boards made by AISLER · sensors: LJ12A3 inductive, SHT31 / AHT20, DS18B20, MCP9600 thermocouple, HX711, ADS1115, JSN-SR04T, SCT-013, 4–20 mA radar
 
 ## About this repository
@@ -253,6 +297,8 @@ Smart DryerNet is built by one person, with his own money. These companies help 
 | [![AISLER](https://img.shields.io/badge/AISLER-PCB_manufacturing-ff8000?style=for-the-badge)](https://aisler.net/?ref=github) | **[AISLER](https://aisler.net/?ref=github)** manufactured all SDN boards of the USB-THT family as a bare-board sponsorship. Every sponsored board carries the AISLER logo. |
 | [![TME](https://img.shields.io/badge/TME-Supporter-0068b3?style=for-the-badge)](https://www.tme.eu/) | **[TME — Transfer Multisort Elektronik](https://www.tme.eu/)** supports Smart DryerNet — thank you for believing in the project. Follow them: @tme.eu · @poweredby.tme.eu |
 | [![Würth Elektronik](https://img.shields.io/badge/W%C3%BCrth_Elektronik-Component_samples-cc0000?style=for-the-badge)](https://www.we-online.com/) | **[Würth Elektronik](https://www.we-online.com/)** provided free samples: connectors, capacitors and LEDs. |
+| [![Heltec](https://img.shields.io/badge/Heltec_Automation-LoRa-00a0e9?style=for-the-badge)](https://heltec.org/) | **[Heltec Automation](https://heltec.org/)** supports Smart DryerNet with LoRa hardware for the long-range tests between silos and buildings. |
+| [![RAKwireless](https://img.shields.io/badge/RAKwireless-LoRa-1a1a1a?style=for-the-badge)](https://www.rakwireless.com/) | **[RAKwireless](https://www.rakwireless.com/)** supports Smart DryerNet with LoRa modules for the long-range tests. |
 
 ### Support the project
 
@@ -263,5 +309,6 @@ I will test your products on a working grain plant and share honest results, pho
 ## Contact
 
 Āris · Latvia
+- Website: [smartdryernet.sdn-lv.workers.dev](https://smartdryernet.sdn-lv.workers.dev/)
 - E-mail: [smartdrayernet@gmail.com](mailto:smartdrayernet@gmail.com)
 - Instagram: [@kombainiera_dzive](https://www.instagram.com/kombainiera_dzive/)
