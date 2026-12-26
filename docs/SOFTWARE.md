@@ -62,6 +62,21 @@ SDN Connect is a Python server with an MQTT broker on a Raspberry Pi 5. The touc
 and the same pages open in any browser on the local network — office TV, phone, tablet, Windows or Mac computer.
 Nothing has to be installed on those devices; what each person can see and change depends on their role and PIN.
 
+**Two looks — Classic and Industrial SCADA (V15)**
+
+The developer chooses the look in *Settings*: **Classic SDN** or **Industrial SCADA**. Both looks use the same sections,
+roles, alarms and data.
+
+![Industrial SCADA view](images/scada_dark.jpg)
+
+| | Industrial SCADA view |
+|---|---|
+| Style | ISA-101 high-performance HMI: grey equipment, colour only for flow, warnings and alarms; light and dark mode |
+| Layout | Header with last alarm, P1 / P2, Find, PIN, clock and *View ▾* · hideable side menu · schema with one toolbar · key values panel · small collapsible trend · status bar |
+| Schema | Name plates show running / stopped / no data / warning / alarm; confirmed flow = blue moving stripes; selected route = blue dashed line; chains and fans move only when really turning |
+| Key values | Up to 8 sensors with target band, live arrow, warning / alarm zones and *on target / above / below* text; targets and scale set by tapping, with an on-screen number pad |
+| Site name | Typed in by the developer; shown in the header and in the phone app |
+
 **Main sections**
 
 | Section | What it shows |

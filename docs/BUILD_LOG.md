@@ -4,6 +4,15 @@ A short timeline of how Smart DryerNet is being built. Newest first.
 
 ## Late December 2026
 
+**Industrial SCADA view**
+SDN Connect V15 adds a second look next to the classic one: an Industrial SCADA view in light and dark,
+following the ISA-101 high-performance HMI idea. Equipment in grey, colour only for confirmed grain flow, warnings and
+alarms, movement only for what is really turning. Key values show a target band and a live arrow, and targets
+can be set right on the touch panel with an on-screen number pad. Tested on the real panel and fixed
+after the first day: the layout now works the same in every panel mode.
+
+![SCADA view](images/scada_light.jpg)
+
 **Phone app and a new logo**
 SDN Connect V13.1 adds a phone app for owners, operators and service: the live plant diagram, charts, alarms with
 acknowledgement, alarm limits and route indications — all by role. Smart DryerNet also got its new logo.

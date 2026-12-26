@@ -22,6 +22,9 @@
 - [x] Project website
 - [x] Phone app (iPhone / Android): plant diagram, charts, alarms with acknowledgement, limits, route indications
 - [x] New Smart DryerNet logo
+- [x] SDN Connect V15: Industrial SCADA view (ISA-101) in light and dark, switchable with the classic look
+- [x] Key values with target band and live arrow; targets set on the touch panel with an on-screen number pad
+- [x] Editable site name on the panel and in the phone app
 
 ## In progress
 - [ ] Mounting the RPM sensors on the real elevators
