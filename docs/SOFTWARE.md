@@ -62,20 +62,23 @@ SDN Connect is a Python server with an MQTT broker on a Raspberry Pi 5. The touc
 and the same pages open in any browser on the local network — office TV, phone, tablet, Windows or Mac computer.
 Nothing has to be installed on those devices; what each person can see and change depends on their role and PIN.
 
-**Two looks — Classic and Industrial SCADA (V15)**
+**Two looks — Classic and Industrial SCADA (V17)**
 
-The developer chooses the look in *Settings*: **Classic SDN** or **Industrial SCADA**. Both looks use the same sections,
-roles, alarms and data.
+The developer chooses the look: **Classic SDN** or **Industrial SCADA**. Both looks use the same sections, roles, alarms and data.
 
-![Industrial SCADA view](images/scada_dark.jpg)
+![SCADA view, dark mode](images/v17_schematic_dark.jpg)
 
 | | Industrial SCADA view |
 |---|---|
-| Style | ISA-101 high-performance HMI: grey equipment, colour only for flow, warnings and alarms; light and dark mode |
-| Layout | Header with last alarm, P1 / P2, Find, PIN, clock and *View ▾* · hideable side menu · schema with one toolbar · key values panel · small collapsible trend · status bar |
-| Schema | Name plates show running / stopped / no data / warning / alarm; confirmed flow = blue moving stripes; selected route = blue dashed line; chains and fans move only when really turning |
-| Key values | Up to 8 sensors with target band, live arrow, warning / alarm zones and *on target / above / below* text; targets and scale set by tapping, with an on-screen number pad |
+| Style | Grey equipment, colour only for flow, warnings and alarms; light and dark mode |
+| Layout | Header with last alarm, P1 / P2, Find, PIN, clock and *View ▾* · side bar hidden with ☰ · schematic · key values with limits · status bar |
+| Schematic | Flow = blue pipes with moving marks; no flow = grey; fault = red; lights on machines show running / warning / alarm / no data; elevators and fans move only when really turning |
+| Navigation | SDN logo = back to the schematic · *All* = map of every section with live status · long pages in tabs with *Show all* |
+| Key values | Up to 8 sensors with target band, live arrow and warning / alarm zones; targets set by tapping, with an on-screen number pad |
+| Help | User manual inside the program, *? How to use* on each section, English and Latvian |
 | Site name | Typed in by the developer; shown in the header and in the phone app |
+
+![Map of all sections](images/v17_section_map.jpg)
 
 **Main sections**
 
@@ -190,7 +193,7 @@ sensors with data, firmware and IP address — and lists problems at the top.
 | ![Boards](images/v12_boards.jpg) | ![Health](images/v12_board_health.jpg) |
 
 Also in V12: a reworked dark mode (Light / Dark / Auto with night hours), staying signed in until *Log out*,
-and steady status lamps. Full description of every screen: [User Guide](MANUALS.md).
+and steady status lamps. Full description of every screen: [User Manual](MANUALS.md).
 
 **Industrial PRO diagnostics (V10)**
 

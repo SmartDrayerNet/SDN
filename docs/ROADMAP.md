@@ -25,8 +25,11 @@
 - [x] SDN Connect V15: Industrial SCADA view (ISA-101) in light and dark, switchable with the classic look
 - [x] Key values with target band and live arrow; targets set on the touch panel with an on-screen number pad
 - [x] Editable site name on the panel and in the phone app
+- [x] SDN Connect V17: redrawn SCADA schematic, section map, long pages split into tabs, larger touch targets
+- [x] User manual inside SDN Connect (English and Latvian) and a new printable User Manual
 
 ## In progress
+- [ ] Long-run test of SDN Connect V17 with real boards and sensors
 - [ ] Mounting the RPM sensors on the real elevators
 - [ ] Replacing test channels with real sensors, node by node
 - [ ] Soldering the Elevator and Flow nodes

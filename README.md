@@ -12,13 +12,13 @@ A one-person farm-tech project from Latvia by Āris · 🌐 **[smartdryernet.sdn
 [![LoRa by Heltec](https://img.shields.io/badge/LoRa-Heltec_Automation-00a0e9)](https://heltec.org/)
 [![LoRa by RAKwireless](https://img.shields.io/badge/LoRa-RAKwireless-1a1a1a)](https://www.rakwireless.com/)
 [![Manuals](https://img.shields.io/badge/Manuals-EN_%7C_LV-1f6b4a)](docs/MANUALS.md)
-[![SCADA view](https://img.shields.io/badge/SCADA_view-ISA--101_%7C_light_%2B_dark-3d444b)](#new--industrial-scada-view-sdn-connect-v15)
+[![SCADA view](https://img.shields.io/badge/SCADA_view-light_%2B_dark-3d444b)](#new--scada-schematic-and-built-in-manual-sdn-connect-v17)
 [![Phone app](https://img.shields.io/badge/Phone_app-iPhone_%7C_Android-8ce629)](#phone-app--your-dryer-in-your-pocket)
 [![Website](https://img.shields.io/badge/Website-smartdryernet.sdn--lv.workers.dev-8ce629)](https://smartdryernet.sdn-lv.workers.dev/)
 
 ![SDN Connect on the Raspberry Pi 5 panel — live grain plant map](docs/images/panel_cover.jpg)
 
-**Quick links:** [Website](https://smartdryernet.sdn-lv.workers.dev/) · [SCADA view](#new--industrial-scada-view-sdn-connect-v15) · [Phone app](#phone-app--your-dryer-in-your-pocket) · [How it works](#how-it-works) · [Latest progress](#latest-progress--sdn-connect-v13) · [Manuals](docs/MANUALS.md) · [Software](docs/SOFTWARE.md) · [Hardware](docs/HARDWARE.md) · [Build log](docs/BUILD_LOG.md) · [Roadmap](docs/ROADMAP.md) · [Supporters](#supporters)
+**Quick links:** [Website](https://smartdryernet.sdn-lv.workers.dev/) · [SCADA view](#new--scada-schematic-and-built-in-manual-sdn-connect-v17) · [Phone app](#phone-app--your-dryer-in-your-pocket) · [How it works](#how-it-works) · [Progress](#december-2026--sdn-connect-v13) · [Manuals](docs/MANUALS.md) · [Software](docs/SOFTWARE.md) · [Hardware](docs/HARDWARE.md) · [Build log](docs/BUILD_LOG.md) · [Roadmap](docs/ROADMAP.md) · [Supporters](#supporters)
 
 ---
 
@@ -45,6 +45,7 @@ Smart DryerNet puts the whole plant on one touch screen, live.
 | **Drying advisor** | Compares outlet moisture with the target and suggests the discharge-speed correction to the operator |
 | **Incident replay** | Root cause and full chain of every incident (ESP32 → sensor → machine), replayed on the map |
 | **On-site calibration** | Multi-point calibration of every sensor from the touch screen |
+| **Built-in manual** | 28 chapters in English and Latvian, opened from the section you are in, plus a printable booklet |
 | **Reports** | Water removed, tonnes per day, shift notes, 14-day history, CSV / PDF export |
 | **Roles** | User (no PIN), Master and Developer — with a permissions editor down to each sensor |
 
@@ -71,45 +72,53 @@ Smart DryerNet puts the whole plant on one touch screen, live.
 
 Today every ESP32 node talks to the Pi over Wi-Fi + MQTT. For long links (100–200 m between steel silos and buildings) a LoRa extension is planned and will be tested on site with LoRa modules from [Heltec Automation](https://heltec.org/) and [RAKwireless](https://www.rakwireless.com/).
 
-## New — Industrial SCADA view (SDN Connect V15)
+## New — SCADA schematic and built-in manual (SDN Connect V17)
 
-SDN Connect now has a second look: a professional **Industrial SCADA view** built on the ISA-101 high-performance HMI idea.
-The developer switches it on in *Settings*. The classic SDN look stays exactly as it was. Both looks use the same
-functions, roles and data; only the presentation changes.
+SDN Connect V17 has a completely redrawn plant schematic, simpler navigation and a user manual inside the program.
+Nothing was removed: all functions, roles and data are the same, and the classic SDN look is still available.
 
-![SDN Connect V15 — Industrial SCADA view](docs/images/scada_light.jpg)
+![SDN Connect V17 — SCADA schematic](docs/images/v17_schematic_light.jpg)
 
-**Colour only where it means something.** Equipment is drawn in calm grey tones. Colour appears only for things that
-need attention or are really happening:
+**The schematic moves only when something really moves.** Equipment is drawn in calm grey. Colour has a meaning:
 
-- **Blue moving stripes** — grain is flowing, confirmed by the sensors
-- **Blue dashed line** — the route set by the operator (not yet confirmed); it does not move
-- **Moving chain / turning fan** — only when the elevator, conveyor or fan is really turning (rpm or feedback), so nothing on the schema moves when nothing happens
-- **Equipment name plates show the state** — dark = running, light = stopped, dashed = no data, orange = warning, red = alarm
+- **Blue pipe with moving yellow marks** — grain is flowing
+- **Blue pipe with white marks** — flowing along the route the operator marked, not confirmed by a sensor
+- **Grey pipe** — no flow · **red pipe** — a fault on this section
+- **Green light** — the machine is running · **orange ▲** — warning (P2) · **red ■** — alarm (P1) · **dashed** — no data
 
-| Dark control-room mode | Schema only — menu and panels hidden |
+| Dark mode | Blue bar hidden with one tap on ☰ |
 |---|---|
-| ![Dark SCADA mode](docs/images/scada_dark.jpg) | ![Big schema in dark mode](docs/images/scada_wide_dark.jpg) |
+| ![Dark mode](docs/images/v17_schematic_dark.jpg) | ![Schematic with the side bar hidden](docs/images/v17_schematic_wide.jpg) |
 
-**Key values with targets.** The right-hand panel shows the most important sensors as bars:
-the grey band is the **target** (where the value should be), the black arrow is the **value right now** and moves with it,
-and the orange / red zones are the warning and alarm limits. *✓ on target* means all is fine, and
-*↑ above target / ↓ below target* is shown otherwise. The dryer outlet moisture target comes automatically from the drying advisor.
+**Easier to find your way**
+- **The SDN logo always leads home** — one tap closes everything and returns to the schematic
+- **☰** hides or shows the side bar, and the schematic uses the free space
+- **All** opens a map of every section with its live status: flow, alarms, dryer, elevators, fullest silo and boards
+- Long pages are split into large tabs, and **Show all** still opens the whole page
+- Buttons and check boxes are larger, for work with a finger on the touch panel
 
-![Tap a key value to set its target — on-screen number pad](docs/images/scada_targets_keypad.jpg)
+| Map of all sections | Alarm limits, split into tabs |
+|---|---|
+| ![Section map](docs/images/v17_section_map.jpg) | ![Alarm limits](docs/images/v17_limits_tabs.jpg) |
 
-**Made for the touch panel at the dryer:**
-- Tap a key value to change its target and scale, with a large **on-screen number pad**, because the Pi panel has no keyboard
-- Choose up to 8 sensors for the panel; warning and alarm limits are still edited in one place (*Alarms → Limits*)
-- **Light and dark mode**, language LV / EN, a hideable side menu, a *bigger schema* button and a collapsible 60-minute trend, all under **View ▾**
-- Every element has one place: last alarm and P1 / P2 counters in the header, connection status in the bottom bar, nothing shown twice
-- The site name (for example the farm and dryer name) can be typed in by the developer and is shown on the panel and in the phone app
+**The manual is inside SDN Connect.** 28 chapters in English and Latvian that work without internet.
+*? How to use* on a section opens the right chapter, the search finds a word anywhere, and each role sees only the chapters
+it can use. The same content is a printable booklet for the farm, with a one-page *Alarm? Do this* sheet to put up
+next to the screen: **[download the User Manual](docs/MANUALS.md)**.
+
+![The manual inside SDN Connect](docs/images/v17_manual.jpg)
+
+**Key values with targets.** The most important sensors are shown as bars: the grey band is the **target**, the arrow is
+the **value right now**, and the orange and red zones are the warning and alarm limits. Targets are set by tapping a value,
+with a large on-screen number pad, because the Pi panel has no keyboard. The dryer outlet moisture target comes from the drying advisor.
+
+![Setting a target with the on-screen number pad](docs/images/scada_targets_keypad.jpg)
 
 *Screens use the built-in demo mode with simulated data.*
 
 ## Phone app — your dryer in your pocket
 
-**New in SDN Connect V13.1.** Every farm owner, operator and service engineer can open their own dryer on the phone —
+Every farm owner, operator and service engineer can open their own dryer on the phone —
 at the dryer or from anywhere — with an SDN icon on the home screen. No App Store needed: it is a web app served by
 the Raspberry Pi itself, so it always matches the panel and updates together with SDN Connect.
 
@@ -137,7 +146,7 @@ Screens use the built-in demo mode with simulated data.*
 
 **New logo.** Smart DryerNet has a new logo, used from now on on the panel, the phone app, the website and here.
 
-## Latest progress — SDN Connect V13
+## December 2026 — SDN Connect V13
 
 **SDN Connect V13 "Final"** — a cleaned-up, simpler panel for daily work. One clear menu without duplicates,
 no version names or technical text for operators (technical details only for the developer role),
@@ -145,7 +154,7 @@ clean vector icons that render on the Pi, and the plant schematic as large as po
 
 ![SDN Connect V13 — live plant schematic](docs/images/v13_shema.jpg)
 
-**New: alarm limits for everything.** One page — *Alarms → Limits* — sets a warning and an alarm level for every tower,
+**Alarm limits for everything.** One page — *Alarms → Limits* — sets a warning and an alarm level for every tower,
 elevator, grain moisture, temperature, motor overload and grain flow, with a delay and who gets notified. Combined checks
 watch whole chains too, for example *PETKUS is running but the elevator after it has stopped*. Limits use calibrated values.
 
@@ -206,7 +215,7 @@ dark mode, staying signed in until you log out, and steady (non-flashing) status
 |---|---|
 | ![Plant map](docs/images/v12_plant_map.jpg) | ![Dark mode](docs/images/v12_plant_map_dark.jpg) |
 
-**Manuals.** A *User Guide* for operators and an *Installer Guide* with every board's terminals, jumpers,
+**Manuals.** A *User Manual* for owners and operators and an *Installer Guide* with every board's terminals, jumpers,
 sensor catalogue and commissioning checklist — in English and Latvian. → **[docs/MANUALS.md](docs/MANUALS.md)**
 
 **On site.** The SDN Connect panel is mounted under the control cabinet of a working MEPU grain dryer.
@@ -326,8 +335,9 @@ More renders: [docs/HARDWARE.md](docs/HARDWARE.md)
 ## Status
 
 **Working now**
-- SDN Connect V15 on Raspberry Pi 5 + 10.1" Touch Display 2 in an IP65 enclosure
-- Industrial SCADA view (ISA-101), light and dark, next to the classic look; key values with targets; on-screen number pad
+- SDN Connect on Raspberry Pi 5 + 10.1" Touch Display 2 in an IP65 enclosure (current software version: V17.3)
+- SCADA schematic, light and dark, next to the classic look; section map; key values with targets; on-screen number pad
+- User manual inside the program, in English and Latvian
 - Phone app for iPhone and Android: live plant diagram, charts, alarms with acknowledgement, limits and route indications — by role
 - Alarm limits for towers, elevators, moisture, temperatures, overloads and flow, with phone notifications
 - Secure remote access; each client sees only their own dryer, the integrator sees all
@@ -336,12 +346,13 @@ More renders: [docs/HARDWARE.md](docs/HARDWARE.md)
 - One firmware (SDN-NODE 2.0) for all boards, set up from a phone, finds the Pi automatically
 - Plant designer and simulator (SDN Dev)
 - Elevator RPM sensing with opto-isolated inductive sensors, live rpm on the panel
-- User Guide and Installer Guide in English and Latvian
+- User Manual and Installer Guide in English and Latvian
 
 **In progress**
 - Soldering the Elevator and Flow nodes
 - ADS1115 modules for the analogue inputs (moisture, vibration, 4–20 mA)
 - Mounting the sensors on the real dryer, elevators and towers
+- Long-run test of SDN Connect V17 with real boards and sensors
 
 **Next**
 - Industrial 4–20 mA level sensors on the towers

@@ -4,6 +4,19 @@ A short timeline of how Smart DryerNet is being built. Newest first.
 
 ## Late December 2026
 
+**SDN Connect V17 — a real SCADA schematic**
+The plant schematic was redrawn from scratch: pipes, silos, elevators and the dryer now look and behave like an industrial
+SCADA screen, and only things that really move are moving. The SDN logo always returns to the schematic, the side bar hides with
+one tap, a section map shows where everything is with live status, and long pages are split into tabs. No function was removed.
+
+![SDN Connect V17](images/v17_schematic_light.jpg)
+
+**The manual moved into the program**
+SDN Connect now explains itself: 28 chapters in English and Latvian, opened from the section you are in. A new printable
+[User Manual](MANUALS.md) comes with it, including a one-page alarm sheet for the wall.
+
+![User Manual](images/v17_user_manual.jpg)
+
 **Industrial SCADA view**
 SDN Connect V15 adds a second look next to the classic one: an Industrial SCADA view in light and dark,
 following the ISA-101 high-performance HMI idea. Equipment in grey, colour only for confirmed grain flow, warnings and
