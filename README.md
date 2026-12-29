@@ -4,7 +4,7 @@
 
 **Open, low-cost monitoring for grain dryers, elevators and storage towers — built on ESP32 and Raspberry Pi 5.**
 
-A one-person farm-tech project from Latvia by Āris · 🌐 **[smartdryernet.sdn-lv.workers.dev](https://smartdryernet.sdn-lv.workers.dev/)** · Instagram [@kombainiera_dzive](https://www.instagram.com/kombainiera_dzive/)
+A one-person farm-tech project from Latvia by Āris · 🌐 **[smartdrayernet.lv](https://smartdrayernet.lv/)** · Instagram [@kombainiera_dzive](https://www.instagram.com/kombainiera_dzive/)
 
 [![PCBs by AISLER](https://img.shields.io/badge/PCBs_by-AISLER-ff8000)](https://aisler.net/?ref=github)
 [![Supported by TME](https://img.shields.io/badge/Supported_by-TME.eu-0068b3)](https://www.tme.eu/)
@@ -14,11 +14,11 @@ A one-person farm-tech project from Latvia by Āris · 🌐 **[smartdryernet.sdn
 [![Manuals](https://img.shields.io/badge/Manuals-EN_%7C_LV-1f6b4a)](docs/MANUALS.md)
 [![SCADA view](https://img.shields.io/badge/SCADA_view-light_%2B_dark-3d444b)](#new--scada-schematic-and-built-in-manual-sdn-connect-v17)
 [![Phone app](https://img.shields.io/badge/Phone_app-iPhone_%7C_Android-8ce629)](#phone-app--your-dryer-in-your-pocket)
-[![Website](https://img.shields.io/badge/Website-smartdryernet.sdn--lv.workers.dev-8ce629)](https://smartdryernet.sdn-lv.workers.dev/)
+[![Website](https://img.shields.io/badge/Website-smartdrayernet.lv-8ce629)](https://smartdrayernet.lv/)
 
 ![SDN Connect on the Raspberry Pi 5 panel — live grain plant map](docs/images/panel_cover.jpg)
 
-**Quick links:** [Website](https://smartdryernet.sdn-lv.workers.dev/) · [SCADA view](#new--scada-schematic-and-built-in-manual-sdn-connect-v17) · [Phone app](#phone-app--your-dryer-in-your-pocket) · [How it works](#how-it-works) · [Progress](#december-2026--sdn-connect-v13) · [Manuals](docs/MANUALS.md) · [Software](docs/SOFTWARE.md) · [Hardware](docs/HARDWARE.md) · [Build log](docs/BUILD_LOG.md) · [Roadmap](docs/ROADMAP.md) · [Supporters](#supporters)
+**Quick links:** [Website](https://smartdrayernet.lv/) · [SCADA view](#new--scada-schematic-and-built-in-manual-sdn-connect-v17) · [Phone app](#phone-app--your-dryer-in-your-pocket) · [How it works](#how-it-works) · [Progress](#december-2026--sdn-connect-v13) · [Manuals](docs/MANUALS.md) · [Software](docs/SOFTWARE.md) · [Hardware](docs/HARDWARE.md) · [Build log](docs/BUILD_LOG.md) · [Roadmap](docs/ROADMAP.md) · [Supporters](#supporters)
 
 ---
 
@@ -174,10 +174,11 @@ watch whole chains too, for example *PETKUS is running but the elevator after it
 **Status lamps on the panel.** The green / yellow / red lamps in the dryer node enclosure can now be tested and
 checked from *Boards → Health*.
 
-**Website.** Smart DryerNet now has its own website with real screens, a situation simulator and a free dryer assessment request:
-**[smartdryernet.sdn-lv.workers.dev](https://smartdryernet.sdn-lv.workers.dev/)**
+**Website.** Smart DryerNet now has its own domain and a new website: an interactive plant screen, a situation simulator,
+an over-drying cost calculator and a free dryer assessment request, in Latvian and English:
+**[smartdrayernet.lv](https://smartdrayernet.lv/)**
 
-[![Smart DryerNet website](docs/images/website_home.jpg)](https://smartdryernet.sdn-lv.workers.dev/)
+[![Smart DryerNet website](docs/images/website_home.jpg)](https://smartdrayernet.lv/)
 
 *Screens above use the built-in demo mode with simulated data.*
 
@@ -335,13 +336,13 @@ More renders: [docs/HARDWARE.md](docs/HARDWARE.md)
 ## Status
 
 **Working now**
-- SDN Connect on Raspberry Pi 5 + 10.1" Touch Display 2 in an IP65 enclosure (current software version: V17.3)
+- SDN Connect on Raspberry Pi 5 + 10.1" Touch Display 2 in an IP65 enclosure (current software version: V18.0)
 - SCADA schematic, light and dark, next to the classic look; section map; key values with targets; on-screen number pad
 - User manual inside the program, in English and Latvian
 - Phone app for iPhone and Android: live plant diagram, charts, alarms with acknowledgement, limits and route indications — by role
 - Alarm limits for towers, elevators, moisture, temperatures, overloads and flow, with phone notifications
 - Secure remote access; each client sees only their own dryer, the integrator sees all
-- Project website: [smartdryernet.sdn-lv.workers.dev](https://smartdryernet.sdn-lv.workers.dev/)
+- Project website: [smartdrayernet.lv](https://smartdrayernet.lv/)
 - Six AISLER board types manufactured; Sensor Hub, Dryer, Tower and Petkus nodes soldered and online
 - One firmware (SDN-NODE 2.0) for all boards, set up from a phone, finds the Pi automatically
 - Plant designer and simulator (SDN Dev)
@@ -352,7 +353,7 @@ More renders: [docs/HARDWARE.md](docs/HARDWARE.md)
 - Soldering the Elevator and Flow nodes
 - ADS1115 modules for the analogue inputs (moisture, vibration, 4–20 mA)
 - Mounting the sensors on the real dryer, elevators and towers
-- Long-run test of SDN Connect V17 with real boards and sensors
+- Long-run test of SDN Connect V18 with real boards and sensors
 
 **Next**
 - Industrial 4–20 mA level sensors on the towers
@@ -393,6 +394,6 @@ I will test your products on a working grain plant and share honest results, pho
 ## Contact
 
 Āris · Latvia
-- Website: [smartdryernet.sdn-lv.workers.dev](https://smartdryernet.sdn-lv.workers.dev/)
-- E-mail: [smartdrayernet@gmail.com](mailto:smartdrayernet@gmail.com)
+- Website: [smartdrayernet.lv](https://smartdrayernet.lv/)
+- E-mail: [info@smartdrayernet.lv](mailto:info@smartdrayernet.lv)
 - Instagram: [@kombainiera_dzive](https://www.instagram.com/kombainiera_dzive/)

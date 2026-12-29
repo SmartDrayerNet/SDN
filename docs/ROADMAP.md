@@ -26,10 +26,12 @@
 - [x] Key values with target band and live arrow; targets set on the touch panel with an on-screen number pad
 - [x] Editable site name on the panel and in the phone app
 - [x] SDN Connect V17: redrawn SCADA schematic, section map, long pages split into tabs, larger touch targets
+- [x] SDN Connect V18: one online overview for all sites
+- [x] Own domain and a new website: [smartdrayernet.lv](https://smartdrayernet.lv/)
 - [x] User manual inside SDN Connect (English and Latvian) and a new printable User Manual
 
 ## In progress
-- [ ] Long-run test of SDN Connect V17 with real boards and sensors
+- [ ] Long-run test of SDN Connect V18 with real boards and sensors
 - [ ] Mounting the RPM sensors on the real elevators
 - [ ] Replacing test channels with real sensors, node by node
 - [ ] Soldering the Elevator and Flow nodes
@@ -39,7 +41,6 @@
 - [ ] Industrial 4–20 mA level sensors on the towers
 - [ ] Field pilot on a working grain dryer for a full drying season
 - [ ] LoRa test for long links (100–200 m between steel silos and buildings) with Heltec and RAKwireless modules
-- [ ] Own .lv domain for the website
 - [ ] Industrial 4G router with remote access
 - [ ] RS485 / Modbus devices (energy meters, drives — read-only)
 - [ ] Motor current monitoring with clamp-on sensors

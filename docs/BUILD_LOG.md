@@ -4,6 +4,16 @@ A short timeline of how Smart DryerNet is being built. Newest first.
 
 ## Late December 2026
 
+**Own domain and a new website**
+Smart DryerNet moved to its own address: [smartdrayernet.lv](https://smartdrayernet.lv/). The new site has an interactive plant
+screen, a situation simulator, an over-drying cost calculator and a request form for a free dryer assessment, in Latvian and English.
+
+![Website](images/website_home.jpg)
+
+**SDN Connect V18**
+Installed on the panel. One online overview for all sites: status, temperature, moisture, tower levels and alarms of every dryer.
+The schematic, sensors and on-screen alarms do not depend on the internet and keep working on site.
+
 **SDN Connect V17 — a real SCADA schematic**
 The plant schematic was redrawn from scratch: pipes, silos, elevators and the dryer now look and behave like an industrial
 SCADA screen, and only things that really move are moving. The SDN logo always returns to the schematic, the side bar hides with
@@ -40,8 +50,8 @@ plus combined checks such as *PETKUS running but the elevator after it stopped*.
 ![Alarm limits](images/v13_robezas.jpg)
 
 **Many sites and a website**
-Secure remote access per client, a *My clients* overview of all dryers, and the first project website:
-[smartdryernet.sdn-lv.workers.dev](https://smartdryernet.sdn-lv.workers.dev/).
+Secure remote access per client, a *My clients* overview of all dryers, and the project website:
+[smartdrayernet.lv](https://smartdrayernet.lv/).
 LoRa modules from [Heltec Automation](https://heltec.org/) and [RAKwireless](https://www.rakwireless.com/) are ready for the long-range tests.
 
 ## December 2026
