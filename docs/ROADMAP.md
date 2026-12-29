@@ -26,7 +26,8 @@
 - [x] Key values with target band and live arrow; targets set on the touch panel with an on-screen number pad
 - [x] Editable site name on the panel and in the phone app
 - [x] SDN Connect V17: redrawn SCADA schematic, section map, long pages split into tabs, larger touch targets
-- [x] SDN Connect V18: one online overview for all sites
+- [x] SDN Connect V18: licence and link to License Center
+- [x] SDN License Center online: all dryers, clients, history and website requests
 - [x] Own domain and a new website: [smartdrayernet.lv](https://smartdrayernet.lv/)
 - [x] User manual inside SDN Connect (English and Latvian) and a new printable User Manual
 
@@ -36,6 +37,7 @@
 - [ ] Replacing test channels with real sensors, node by node
 - [ ] Soldering the Elevator and Flow nodes
 - [ ] ADS1115 modules for moisture, vibration and 4–20 mA inputs
+- [ ] English interface for License Center
 
 ## Next
 - [ ] Industrial 4–20 mA level sensors on the towers

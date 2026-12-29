@@ -5,14 +5,19 @@ A short timeline of how Smart DryerNet is being built. Newest first.
 ## Late December 2026
 
 **Own domain and a new website**
-Smart DryerNet moved to its own address: [smartdrayernet.lv](https://smartdrayernet.lv/). The new site has an interactive plant
-screen, a situation simulator, an over-drying cost calculator and a request form for a free dryer assessment, in Latvian and English.
+Smart DryerNet moved to its own address: [smartdrayernet.lv](https://smartdrayernet.lv/). The site was then rewritten to be short
+and clear: a demo of real situations on the SDN schematic, the main screens, questions and a request form, in Latvian and English.
 
 ![Website](images/website_home.jpg)
 
+**SDN License Center is online**
+All dryers, clients and website requests in one place. Each client sees only their own dryers, and every website request also arrives by e-mail.
+
+![SDN License Center](images/license_center.jpg)
+
 **SDN Connect V18**
-Installed on the panel. One online overview for all sites: status, temperature, moisture, tower levels and alarms of every dryer.
-The schematic, sensors and on-screen alarms do not depend on the internet and keep working on site.
+Installed on the panel. It links to License Center with a one-time code and passes 303 automatic checks. The schematic, sensors
+and on-screen alarms do not depend on the internet or a licence and keep working on site.
 
 **SDN Connect V17 — a real SCADA schematic**
 The plant schematic was redrawn from scratch: pipes, silos, elevators and the dryer now look and behave like an industrial

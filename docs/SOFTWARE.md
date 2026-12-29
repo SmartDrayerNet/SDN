@@ -62,6 +62,16 @@ SDN Connect is a Python server with an MQTT broker on a Raspberry Pi 5. The touc
 and the same pages open in any browser on the local network — office TV, phone, tablet, Windows or Mac computer.
 Nothing has to be installed on those devices; what each person can see and change depends on their role and PIN.
 
+**SDN Connect V18**
+
+- *Service → Licence* links the panel to [SDN License Center](#sdn-license-center) with a one-time code
+- A linked panel sends temperature, moisture, today's tonnes, silo levels, elevators, alarms and version every 5 minutes. Nothing is sent before activation, and demo values are never sent
+- Without a licence, phone messages, reports and access over the internet switch off. Schematic, sensors, on-screen alarms, calibration and indications always work, and data keeps being recorded
+- A new panel has 30 days with everything on, and 14 more days after a subscription ends, with a warning on the screen
+- Prepared but not in use yet: opening SDN from the internet through Cloudflare Tunnel with an e-mail code
+
+![SDN Connect V18](images/v18_schematic.jpg)
+
 **Two looks — Classic and Industrial SCADA (V17)**
 
 The developer chooses the look: **Classic SDN** or **Industrial SCADA**. Both looks use the same sections, roles, alarms and data.
@@ -234,3 +244,24 @@ on the plant drawing.
 
 The ESP32 health page shows for every node: last message, Wi-Fi signal with a 6-hour graph, uptime and restarts in 24 h,
 sensors with data, firmware version, IP address and which sensor tags it serves.
+
+## SDN License Center
+
+The online part of Smart DryerNet, running on Cloudflare (Workers and a D1 database).
+
+![SDN License Center](images/license_center.jpg)
+
+| Section | What it does |
+|---|---|
+| **Dryers** | Status, temperature, moisture, tonnes, silo levels, elevators and alarms of every linked dryer, with filters for alarms and lost connection |
+| **History** | Temperature, moisture and tonnes for a day, week, month or year |
+| **Clients** | Plan, paid-until date and number of dryers. Each client has their own key and sees only their own dryers |
+| **Requests** | Requests for a free visit from the website, also sent by e-mail |
+| **Events** | Activations, extensions and changes |
+
+<img src="images/license_center_history.jpg" alt="Dryer history on a phone" width="300">
+
+- Licences are digitally signed and belong to one panel, so a copied file does not work on another
+- License Center receives readings only. It cannot switch or change anything at the dryer
+
+*Sample farms and sample data. The interface is in Latvian for now.*
